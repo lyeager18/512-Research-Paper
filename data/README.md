@@ -12,10 +12,3 @@ Raw and cleaned data are **not committed** (see `.gitignore`). This file records
 | VIIRS nighttime lights | Earth Observation Group, Colorado School of Mines | Public | | |
 | DMSP-OLS nighttime lights | NOAA | Public | | |
 
-## Notes
-- Asian Barometer: when applying, ask whether subnational identifiers are available under a restricted-use agreement.
-- Match boundary vintage to survey years; administrative units have changed.
-- Keep raw files untouched. Write cleaned versions to `data/clean/`.
-
-## Sampling-unit log
-One row per sampling unit with country, wave, province, district, commune, urban/rural, and geocoded coordinates. Do not commit it if it is derived from restricted data.
