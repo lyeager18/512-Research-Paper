@@ -24,6 +24,8 @@ short entries to track research decisions and progress
 - **geopandas installed** for reading the geopackage and the spatial join.
 - **next** projects have no region identifiers, so they need to be joined to region boundaries (geoboundaries adm1, 2017 release) and then grouped into the 26 regions using `adm1_members` in `data/region_crosswalk.csv`. downloaded indonesia and malaysia.
 
+- **deadline change.** professor said results can be submitted after the dec 15 deadline. the dec 15 paper will have an expected results section (hypotheses, expected signs, reasoning, alternative explanations, what would change my mind) in place of results. he wants the paper to be analytical and argumentative. my target for the results is jan 13, 2027 (to confirm with the professor). still to confirm whether the conclusion is due on dec 15.
+
 ## to do (2026-12-04)
 1. download geoboundaries adm1 geojson for philippines, thailand, vietnam into `data/boundaries/` and add that folder to `.gitignore`.
 2. spatial join in `03_aiddata_counts.ipynb`: assign each project to an adm1 province.
