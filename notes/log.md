@@ -15,10 +15,21 @@ short entries to track research decisions and progress
 - **changes** cambodia has no wave 5, dropped. 
 - **countries** indonesia, malaysia, philippines, thailand, vietnam. 
 - **wave 3** excluded from the main panel: regions are recoverable only for the philippines and thailand. may be used as a robustness check there.
-- **region units.** 26 harmonized regions (indonesia 6, vietnam 6, malaysia 5, thailand 5, philippines 4). few clusters, so wild cluster bootstrap for inference. exposure varies only between large regions, so results are read as associations.
-- **harmonization.** indonesia wave 4 western new guinea and maluku are merged to match wave 5 "maluku papua"; lesser sunda = bali nusa. malaysia "east malaysia" (w4) = "borneo malaysia" (w5). vietnam central highlands drops from 90 (w4) to 40 (w5) respondents, so treat it with caution. script: `code/01_region_inventory.ipynb`; output: `data/region_crosswalk.csv`.
-- **unverified.** malaysia region-to-state assignment is assumed (tech reports do not list states). vietnam province lists and philippines edge provinces (palawan, mindoro, bicol) to confirm against the reports.
-- **literature framing.** wellner et al. (2025) already cover asia within a 126-country gallup sample (philippines not in table b1), so the gap is southeast asia-specific estimates and economic-security outcomes, not "africa only".
+- **region units** 26 regions (indonesia 6, vietnam 6, malaysia 5, thailand 5, philippines 4). few clusters, so wild cluster bootstrap for inference. exposure varies only between large regions, so results are read as associations.
+- **harmonization** indonesia wave 4 western new guinea and maluku are merged to match wave 5 "maluku papua"; lesser sunda = bali nusa. malaysia "east malaysia" (w4) = "borneo malaysia" (w5). vietnam central highlands drops from 90 (w4) to 40 (w5) respondents, so treat it with caution. code to run: `code/01_region_inventory.ipynb`; output: `data/region_crosswalk.csv`.
+
+## 2026-12-03
+- **aidData loaded** downloaded `all_combined_global.gpkg.zip` from the geogcdf github release (v3.0) into `data/aiddata/` (gitignored). the file has one layer (9,404 projects worldwide) with project year, status, sector, amount and geometry.
+- **project counts** 586 projects in the five countries: 468 completed, 82 in implementation, 36 pipeline. indonesia 181, philippines 134, vietnam 116, malaysia 101, thailand 54. thailand is thin for 5 regions. code to run: `code/03_aiddata_counts.ipynb`.
+- **geopandas installed** for reading the geopackage and the spatial join.
+- **next** projects have no region identifiers, so they need to be joined to region boundaries (geoboundaries adm1, 2017 release) and then grouped into the 26 regions using `adm1_members` in `data/region_crosswalk.csv`. downloaded indonesia and malaysia.
+
+## to do (2026-12-04)
+1. download geoboundaries adm1 geojson for philippines, thailand, vietnam into `data/boundaries/` and add that folder to `.gitignore`.
+2. spatial join in `03_aiddata_counts.ipynb`: assign each project to an adm1 province.
+3. fill `adm1_members` in `data/region_crosswalk.csv` (check malaysia states, vietnam provinces, philippines edge provinces first), then count projects per region.
+4. clear outputs on `00_country_data.ipynb` and `03_aiddata_counts.ipynb` before committing.
+5. draft the data section (abs waves 4-5, variables, aiddata) and email the professor about what the results section needs by dec 15.
 
 ## open questions (2026-12-01)
 - which geogcdf projects have usable completion dates in the five countries?
