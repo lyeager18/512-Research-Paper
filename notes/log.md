@@ -26,12 +26,19 @@ short entries to track research decisions and progress
 
 - **deadline change** professor said results can be submitted after the dec 15 deadline. the dec 15 paper will have an expected results section (hypotheses, expected signs, reasoning, alternative explanations, what would change my mind) in place of results. he wants the paper to be analytical and argumentative. my target for the results is jan 13, 2027 (to confirm with the professor). still to confirm whether the conclusion is due on dec 15.
 
-## to do (2026-12-04)
-1. download geoboundaries adm1 geojson for philippines, thailand, vietnam into `data/boundaries/` and add that folder to `.gitignore`.
-2. spatial join in `03_aiddata_counts.ipynb`: assign each project to an adm1 province.
-3. fill `adm1_members` in `data/region_crosswalk.csv` (check malaysia states, vietnam provinces, philippines edge provinces first), then count projects per region.
-4. clear outputs on `00_country_data.ipynb` and `03_aiddata_counts.ipynb` before committing.
-5. draft the data section (abs waves 4-5, variables, aiddata) and email the professor about what the results section needs by dec 15.
+## 2026-12-04
+- **boundaries** geoboundaries adm1 geojson for indonesia (34 provinces), malaysia (16 states), thailand (77 provinces) and the philippines (17 regions, not provinces) in `data/boundaries/` (gitignored). the philippines file is about 500 MB and needs `OGR_GEOJSON_MAX_OBJ_SIZE = 0` to load.
+- **vietnam boundaries** the geoboundaries vietnam file is the 2025 map, used gadm level 1 for vietname instead source:(`gadm41_vnm_1.json`, 63 provinces). that data has to remain git.ignored
+- **province join** each project is assigned to one province using one point per project (the middle of the line or polygon) for each country. 539 of 586 projects are in a province. 47 do not (indonesia 22, philippines 15, thailand 5, vietnam 3, malaysia 2)code to run: `code/03_aiddata_counts.ipynb`.
+- **uh oh: small sample** the real limit is 26 regions (about 52 region-waves), not 586 projects. exposure varies only between regions, so the effective sample is closer to 26 than to 12,734 respondents. the average is about 22 projects per region, but it is skewed (metro manila high, many regions low or zero), and thailand has only 54 projects over 5 regions. will try to account for this using a wild cluster bootstrap??
+- **exposure measure (to decide)** after grouping provinces into regions, look at how projects spread across the 26. if many regions have zero or one project, use a yes/no or high/low exposure; if spread out, use counts and dollars (`amount_usd2021`). also try cumulative exposure before each survey year. wave 3 (philippines and thailand) stays a robustness check.
+- **paper** write the small number of regions as a limitation and as the reason results are read as associations. it also goes into the rival explanations and "what would change my mind" parts of expected results.
+
+## to do (next)
+1. group provinces into the 26 survey regions (`adm1_members` in `data/region_crosswalk.csv`): vietnam first (63 provinces, 6 regions), then indonesia, malaysia, thailand, philippines. count projects per region.
+2. decide the exposure measure (see above) and what to do with the 47 projects without a province.
+3. clear outputs on `00_country_data.ipynb` and `03_aiddata_counts.ipynb` before committing.
+4. draft the data section (abs waves 4-5, variables, aiddata) and email the professor about the results due date (target jan 13) and whether the conclusion is due on dec 15.
 
 ## open questions (2026-12-01)
 - which geogcdf projects have usable completion dates in the five countries?
